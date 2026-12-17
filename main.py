@@ -21,7 +21,13 @@ def auto_reply_line() -> str:
 
 
 def check_line(line: str) -> str:
-    """Enforce the gate: one line of 1 to 200 characters, not only space."""
+    """Enforce the gate: one line of 1 to 200 characters, not only space.
+
+    Also rejects stray surrounding whitespace, so the judged text is
+    exactly the auto-reply and nothing else.
+    """
+    if line != line.strip():
+        raise ValueError("entry must not have surrounding whitespace")
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
     if not 1 <= len(line) <= MAX_CHARS:
